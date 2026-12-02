@@ -12,6 +12,8 @@
 3. Verify the host has access to declared tools; do not infer availability from the Skill instructions.
 4. Default to read-only for diagnostics; require a user-approved write scope for changes.
 
+**Quick start for Codex:** [INSTALL_FOR_CODEX.md](INSTALL_FOR_CODEX.md) describes the one-request install + one-time Windows auto-update registration. This replaces multi-step user-side setup for a clean install when Codex has local file and task permissions. Existing Junction/symlink installations are **not** compatible with the current direct updater and must not be silently migrated. The agent should do the routine operations, report blockers, and not ask the owner to copy commands manually.
+
 ## Install from another account
 
 The public repository can be read **without signing in to the private developer account**. A Codex/Claude account does not need the personal ChatGPT OVizLAB Plugin.
