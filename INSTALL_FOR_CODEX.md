@@ -21,9 +21,35 @@
 - Путь установочного каталога должен быть постоянным (например `%LOCALAPPDATA%\OVizLAB\installer`): установленный Scheduler позднее запускает локальный `auto_update.py` оттуда. Не перезаписывать существующий каталог без сверки.
 - Все HTTP requests должны использовать HTTPS. Не исполнять код из неизвестных ZIP/зеркал и не отключать Windows Security.
 
+### Существующая Junction-установка: инструкция для Codex после нового релиза
+
+**Текущий публичный v1.0.0 (channel sequence 1) несовместим с действующими 24 Junction.** Пока в `channel.json` не опубликован и не проверен более новый release (ожидается `v1.1.0`, sequence 2), ничего не переключать, не создавать updater state и не регистрировать Scheduler: `BLOCKED_JUNCTION_COMPATIBILITY`.
+
+Если более новый релиз опубликован и в проверенном ZIP присутствуют `ovizlab_junction_updater.py`, `ovizlab_migration.py`, `agent_auto_updater.py` и `ovizlab_junction_update_task.ps1`, а агент работает локально на Windows/Python 3.12+, использовать **отдельный Junction-путь**. Не запускать старый `install.py --apply` на существующих Junction.
+
+1. Найти фактический `%USERPROFILE%\.agents\skills`, `%USERPROFILE%\OVizLAB-Runtime`, публичный `OVizLAB-Skills` checkout и его реальный `git rev-parse HEAD`. Проверить clean/main и ожидаемый origin. Сверить **все** существующие Junction по SHA с этим checkout, включая repair-target `skill-discovery`. Исключить `3dsmax-mcp-dev`.
+2. В стабильной локальной папке проверенного нового release ZIP выполнить preview. Все пути вычислить и проверить самостоятельно, не просить владельца вводить пути вручную:
+
+```powershell
+$links = Join-Path $env:USERPROFILE '.agents\skills'
+$runtime = Join-Path $env:USERPROFILE 'OVizLAB-Runtime'
+$checkout = Join-Path $env:USERPROFILE 'OVizLAB-Skills'
+$localSha = (git -C $checkout rev-parse HEAD).Trim()
+$releaseSha = '<ТОЧНЫЙ source_commit из проверенного channel.json>'
+$updater = '<ПОЛНЫЙ ПУТЬ к проверенному ZIP>\ovizlab_junction_updater.py'
+& py -3.12 -B $updater bootstrap --links $links --runtime $runtime `
+    --checkout $checkout --approved-local-sha $localSha --approved-new-sha $releaseSha
+```
+
+3. При `BOOTSTRAP_PREVIEW` сверить количество и имена Skills, исходные и новые SHA, отсутствие конфликтов, сохранение предыдущих targets и rollback. Если пользователь уже попросил «установи OVizLAB и включи автообновления», считать это разрешением на **сверенный безошибочный переход** в заявленной области после независимой проверки; для неизвестных/изменённых Skills, подмены путей, отказа от rollback — STOP. Только после проверки повторить точно ту же команду с `--apply`. Проверить полученный receipt, Junction target, содержимое и `status`.
+4. После успешного bootstrap — preview задания и `-Apply` для `ovizlab_junction_update_task.ps1 -Action Enable -PythonExecutable <verified python.exe> -UpdaterScript <path> -LinksRoot <path> -RuntimeRoot <path>`. Использовать полный путь до `python.exe`, **не** `py.exe` launcher. Не регистрировать новое задание при несуществующем/ошибочном state или уже существующем задании.
+5. Если четыре Skills отсутствуют, устанавливать их только через `install.py --agent codex --skill <exact_slug>` по одному или с повторяющимися `--skill` после проверки dry-run. Запрещены `BACKUP+REPLACE` любых существующих Skills. **В версии этого updater новые четыре Skills не входят в автоматическое Junction-обновление:** сообщить `PARTIAL` для их автообновления, не заявлять общий Production PASS.
+
+Все операции являются локальными действиями Codex только при наличии реального доступа к файловой системе и Windows Scheduler. После ошибки/rollback обновления переходят в `PAUSED`; без ручной проверки старые обновления не повторяются. Нет обязательного собственного цифрового ключа и отдельного хранилища ключей.
+
 ### B. Установить Skills (Codex user scope)
 
-Сначала проверить `%USERPROFILE%\.agents\skills`. Если обнаружены **Junction / symlink** или пользовательские изменения, не заменять их автоматически. Особенно важно: актуальный `auto_update.py` **блокирует Junction**. В таком случае вывести `BLOCKED_JUNCTION_COMPATIBILITY` и попросить решение о миграции; не создавать параллельную конфликтующую установку.
+Сначала проверить `%USERPROFILE%\.agents\skills`. Если обнаружены **Junction / symlink** или пользовательские изменения, не заменять их автоматически через обычный `install.py`/`auto_update.py`: они не предназначены для Junction. **Для уже существующих Junction** использовать отдельную процедуру выше *только после* проверенного нового Release с sequence 2+; до его публикации — `BLOCKED_JUNCTION_COMPATIBILITY`. Не создавать параллельную конфликтующую установку.
 
 В распакованном проверенном ZIP:
 
