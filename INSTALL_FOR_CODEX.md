@@ -31,7 +31,6 @@
 2. В стабильной локальной папке проверенного нового release ZIP выполнить preview. Все пути вычислить и проверить самостоятельно, не просить владельца вводить пути вручную:
 
 ```powershell
-$python = (Get-Command py).Source
 $links = Join-Path $env:USERPROFILE '.agents\skills'
 $runtime = Join-Path $env:USERPROFILE 'OVizLAB-Runtime'
 $checkout = Join-Path $env:USERPROFILE 'OVizLAB-Skills'
@@ -50,7 +49,7 @@ $updater = '<ПОЛНЫЙ ПУТЬ к проверенному ZIP>\ovizlab_junc
 
 ### B. Установить Skills (Codex user scope)
 
-Сначала проверить `%USERPROFILE%\.agents\skills`. Если обнаружены **Junction / symlink** или пользовательские изменения, не заменять их автоматически. Особенно важно: актуальный `auto_update.py` **блокирует Junction**. В таком случае вывести `BLOCKED_JUNCTION_COMPATIBILITY` и попросить решение о миграции; не создавать параллельную конфликтующую установку.
+Сначала проверить `%USERPROFILE%\.agents\skills`. Если обнаружены **Junction / symlink** или пользовательские изменения, не заменять их автоматически через обычный `install.py`/`auto_update.py`: они не предназначены для Junction. **Для уже существующих Junction** использовать отдельную процедуру выше *только после* проверенного нового Release с sequence 2+; до его публикации — `BLOCKED_JUNCTION_COMPATIBILITY`. Не создавать параллельную конфликтующую установку.
 
 В распакованном проверенном ZIP:
 
