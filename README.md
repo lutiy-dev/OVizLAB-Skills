@@ -11,6 +11,8 @@ Public distribution of verified Agent Skills for OpenAI Codex, Claude Code and A
 - [Windows background updates (opt-in LAB)](docs/OVIZLAB_BACKGROUND_UPDATES.md)
 - Apache-2.0 [LICENSE](LICENSE) and [NOTICE](NOTICE)
 
+**Codex — installation from a single chat request:** [INSTALL_FOR_CODEX.md](INSTALL_FOR_CODEX.md). The agent reads the instructions, installs from the verified public Release and, after checking the existing installation, enrolls the Windows background updater once. No publisher key or special key-storage directory is required. Existing Junction installations require a separate compatibility decision; never overwrite them.
+
 ## Installation and updates
 Use a **verified GitHub Release** `ovizlab-agent-installer.zip`. Check its independent expected SHA-256 and `bundle.json.source_commit` before running any scripts. First preview via `install.py --agent codex`; install only with scoped approval and `--apply`. Preserve the receipt for rollback. A file being installed does not prove Codex loaded its Skill; verify discovery in a fresh agent session.
 
