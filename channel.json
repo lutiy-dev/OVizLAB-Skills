@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "repository": "lutiy-dev/OVizLAB-Skills",
-  "sequence": 2,
-  "source_commit": "589e1e217413a99dd3b5201fc612f398555cd192",
-  "archive_url": "https://github.com/lutiy-dev/OVizLAB-Skills/releases/download/v1.1.0/ovizlab-agent-installer.zip",
-  "archive_sha256": "1ea7adcc32c1b02237cb3ffccaf29ad1e9993c0b40cbe524a6d87e6cc9772404"
+  "sequence": 3,
+  "source_commit": "0af6d9349d31d48676368f9756bc5e8031efdfcc",
+  "archive_url": "https://github.com/lutiy-dev/OVizLAB-Skills/releases/download/v1.2.0/ovizlab-agent-installer.zip",
+  "archive_sha256": "4aed1bf86cc45f3787e7f525211497163376f2a905bc90a1e582cc1735da10c9"
 }
