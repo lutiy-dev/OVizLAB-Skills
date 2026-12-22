@@ -9,10 +9,11 @@ Use only for tasks directly concerning 3ds max maxscript / pymxs. Respect target
 3ds Max version, renderer, scene backup, object-selection scope, script entry point and expected changes.
 ## Procedure
 1. Inspect the current scene and version via authorized tools; identify current modifier stacks, instances, materials, layers, units and XRefs without mutating.
-2. Produce the smallest version-compatible MAXScript/pymxs implementation; separate read-only discovery from modifying commands.
-3. Use copies or temporary test scenes for any geometry mutation; preserve names, units, pivots, transforms, instancing and existing modifiers unless explicitly approved.
-4. Validate source syntax and suspicious operations; when 3ds Max is available, test in Listener or an isolated scene with undo/backup, compare object counts, bounding boxes and material IDs.
-5. For bridge automations document exact input/output, affected objects, rollback, logs and PASS/FAIL. Never assert UI or scene execution from static checks.
+2. Before relying on MAXScript, pymxs or 3ds Max Python API syntax, resolve the actual 3ds Max version and use Context7 to query the relevant Autodesk 3ds Max Developer documentation when Context7 is available. If it is unavailable or lacks the needed page, use official Autodesk developer documentation. Observed host classes/properties and the installed version remain source of truth; documentation must not silently change versions, renderer defaults or scene semantics.
+3. Produce the smallest version-compatible MAXScript/pymxs implementation; separate read-only discovery from modifying commands.
+4. Use copies or temporary test scenes for any geometry mutation; preserve names, units, pivots, transforms, instancing and existing modifiers unless explicitly approved.
+5. Validate source syntax and suspicious operations; when 3ds Max is available, test in Listener or an isolated scene with undo/backup, compare object counts, bounding boxes and material IDs.
+6. For bridge automations document exact input/output, affected objects, rollback, logs and PASS/FAIL. Never assert UI or scene execution from static checks.
 ## Evidence and acceptance
 Use GENERATED for authored artifacts, VALIDATED only for checks actually completed, TESTED only for real execution. Record exact versions, observed evidence and PASS/FAIL/NOT CONFIRMED by gate.
 ## STOP
