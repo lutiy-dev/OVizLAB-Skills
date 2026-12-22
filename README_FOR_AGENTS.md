@@ -3,7 +3,8 @@
 **Audience:** Codex, Claude Code, coding agents working from a different GitHub or ChatGPT account.
 
 **Public Skill source:** [lutiy-dev/OVizLAB-Skills](https://github.com/lutiy-dev/OVizLAB-Skills) → `skills/<slug>/SKILL.md`.  
-**Verified distribution source commit:** `lutiy-dev/GitHab-Skills@0e58d7de62e1ca2fe43368f0d973a22ef224e4af`. Private development history is intentionally not shared.
+**Current public Skill source sync:** `lutiy-dev/GitHab-Skills@0e58d7de62e1ca2fe43368f0d973a22ef224e4af`. Private development history is intentionally not shared.  
+**Published installer/release baseline:** remains separately pinned by its release manifest/workflow; this source sync does **not** replace or silently republish an existing installer asset or `channel.json`.
 
 ## Find a Skill
 
