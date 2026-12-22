@@ -3,7 +3,8 @@
 **Audience:** Codex, Claude Code, coding agents working from a different GitHub or ChatGPT account.
 
 **Public Skill source:** [lutiy-dev/OVizLAB-Skills](https://github.com/lutiy-dev/OVizLAB-Skills) → `skills/<slug>/SKILL.md`.  
-**Verified distribution source commit:** `lutiy-dev/GitHab-Skills@debd8455a9d0293a00ea8fe7a812fa29d1073512`. Private development history is intentionally not shared.
+**Current public Skill source sync:** `lutiy-dev/GitHab-Skills@0e58d7de62e1ca2fe43368f0d973a22ef224e4af`. Private development history is intentionally not shared.  
+**Published installer/release baseline:** remains separately pinned by its release manifest/workflow; this source sync does **not** replace or silently republish an existing installer asset or `channel.json`.
 
 ## Find a Skill
 
@@ -11,6 +12,16 @@
 2. Select only the relevant Skill, read its actual `SKILL.md` and any required references.
 3. Verify the host has access to declared tools; do not infer availability from the Skill instructions.
 4. Default to read-only for diagnostics; require a user-approved write scope for changes.
+
+## Current documentation gate
+
+For code that depends on a library, framework, SDK, API, CLI tool or cloud service:
+
+1. Inspect the actual project version first from the repository, lockfile, installed package, runtime or explicit user input.
+2. If Context7 is available, resolve the exact library and query only the documentation needed for the current concept/version before relying on external API syntax or behavior.
+3. Repository code, pinned versions, installed schemas and observed runtime behavior remain higher-priority evidence than generic documentation. Context7 does not authorize dependency upgrades, default changes or architecture changes.
+4. If Context7 is unavailable or has no suitable source, use official primary documentation when available; otherwise mark the API detail **NOT CONFIRMED** instead of guessing.
+5. Skip Context7 for general concepts and for APIs already fully evidenced by supplied code or pasted documentation.
 
 **Quick start for Codex:** [INSTALL_FOR_CODEX.md](INSTALL_FOR_CODEX.md) describes the one-request install + one-time Windows auto-update registration. This replaces multi-step user-side setup for a clean install when Codex has local file and task permissions. Existing Junction/symlink installations are **not** compatible with the current direct updater and must not be silently migrated. The agent should do the routine operations, report blockers, and not ask the owner to copy commands manually.
 
